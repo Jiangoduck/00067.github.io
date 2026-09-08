@@ -74,9 +74,6 @@
 
     <div id="mobile-nav-mask" @click="closeMobileNav"></div>
 
-    <script src="/js/jquery-3.6.4.min.js"></script>
-    <script src="/fancybox/jquery.fancybox.min.js"></script>
-    <script src="/js/script.js"></script>
   </div>
 </template>
 
