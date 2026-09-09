@@ -14,7 +14,6 @@
           </div>
           <div id="header-inner" class="inner">
             <nav id="main-nav">
-              <a id="main-nav-toggle" class="nav-icon" @click.stop="toggleMobileNav"><span class="fa fa-bars"></span></a>
               <a class="main-nav-link" v-for="item in navItems" :key="item.text" :href="item.link">{{ item.text }}</a>
               <a class="main-nav-link dark-toggle" href="#" @click.prevent="toggleDark" title="切换暗色模式">
                 <span class="fa" :class="darkEnabled ? 'fa-sun-o' : 'fa-moon-o'"></span>
@@ -63,16 +62,6 @@
         </div>
       </footer>
     </div>
-
-    <nav id="mobile-nav">
-      <a class="mobile-nav-link" v-for="item in navItems" :key="item.text" :href="item.link" @click="closeMobileNav">{{ item.text }}</a>
-      <a class="mobile-nav-link dark-toggle" href="#" @click.prevent="toggleDark">
-        <span class="fa" :class="darkEnabled ? 'fa-sun-o' : 'fa-moon-o'"></span>
-        {{ darkEnabled ? '亮色模式' : '暗色模式' }}
-      </a>
-    </nav>
-
-    <div id="mobile-nav-mask" @click="closeMobileNav"></div>
 
   </div>
 </template>
@@ -124,14 +113,6 @@ if (import.meta.client) {
       }
     })
   })
-}
-
-function toggleMobileNav() {
-  document.getElementById('container')?.classList.toggle('mobile-nav-on')
-}
-
-function closeMobileNav() {
-  document.getElementById('container')?.classList.remove('mobile-nav-on')
 }
 
 const navItems = [
