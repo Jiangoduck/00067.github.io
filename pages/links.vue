@@ -159,9 +159,4 @@ const links = [
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .links-grid {
-    grid-template-columns: 1fr;
-  }
-}
 </style>

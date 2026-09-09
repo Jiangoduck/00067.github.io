@@ -143,13 +143,4 @@ useHead({
   text-decoration: underline;
 }
 
-@media (max-width: 480px) {
-  .profile-card {
-    flex-direction: column;
-    text-align: center;
-  }
-  .profile-links {
-    justify-content: center;
-  }
-}
 </style>
