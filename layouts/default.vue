@@ -81,6 +81,7 @@ function toggleDark() {
     darkEnabled.value = true
   }
   try { localStorage.setItem('dark-mode', darkEnabled.value ? '1' : '0') } catch {}
+  try { window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { dark: darkEnabled.value } })) } catch {}
 }
 
 function initDark() {
@@ -110,6 +111,7 @@ if (import.meta.client) {
         if (e.matches) enableDarkMode(DR_CONFIG)
         else disableDarkMode()
         darkEnabled.value = e.matches
+        try { window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { dark: e.matches } })) } catch {}
       }
     })
   })

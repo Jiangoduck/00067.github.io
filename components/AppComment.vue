@@ -8,9 +8,40 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const giscusEl = ref(null)
+
+function isDark() {
+  try {
+    const saved = localStorage.getItem('dark-mode')
+    if (saved !== null) return saved === '1'
+  } catch {}
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+function themeUrl() {
+  const base = location.protocol === 'https:' ? location.origin : 'https://jiang00067.top'
+  return base + (isDark() ? '/giscus-blue-dark.css' : '/giscus-blue.css')
+}
+
+function postTheme() {
+  const iframe = document.querySelector('iframe.giscus-frame')
+  if (!iframe || !iframe.contentWindow) return false
+  iframe.contentWindow.postMessage(
+    { giscus: { setConfig: { theme: themeUrl() } } },
+    'https://giscus.app'
+  )
+  return true
+}
+
+let media
+let onMedia
+let retryTimer
+
+function onSiteThemeChange() {
+  postTheme()
+}
 
 onMounted(() => {
   if (!giscusEl.value) return
@@ -26,16 +57,32 @@ onMounted(() => {
   script.setAttribute('data-reactions-enabled', '1')
   script.setAttribute('data-emit-metadata', '0')
   script.setAttribute('data-input-position', 'bottom')
-  const themeUrl = location.protocol === 'https:'
-    ? location.origin + '/giscus-blue.css'
-    : 'https://jiang00067.top/giscus-blue.css'
-  script.setAttribute('data-theme', themeUrl)
+  script.setAttribute('data-theme', themeUrl())
   script.setAttribute('data-lang', 'zh-CN')
   script.setAttribute('data-loading', 'lazy')
   script.async = true
   script.crossOrigin = 'anonymous'
 
   giscusEl.value.appendChild(script)
+
+  window.addEventListener('site-theme-change', onSiteThemeChange)
+
+  media = window.matchMedia('(prefers-color-scheme: dark)')
+  onMedia = () => {
+    if (localStorage.getItem('dark-mode') === null) postTheme()
+  }
+  media.addEventListener('change', onMedia)
+
+  let tries = 0
+  retryTimer = setInterval(() => {
+    if (postTheme() || ++tries > 40) clearInterval(retryTimer)
+  }, 500)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('site-theme-change', onSiteThemeChange)
+  if (media && onMedia) media.removeEventListener('change', onMedia)
+  if (retryTimer) clearInterval(retryTimer)
 })
 </script>
 
