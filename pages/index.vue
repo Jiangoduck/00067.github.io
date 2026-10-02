@@ -2,7 +2,7 @@
   <div>
     <div class="profile-card">
       <div class="profile-avatar">
-        <img src="https://avatars.githubusercontent.com/Jiangoduck" alt="avatar" class="avatar-img">
+        <img src="https://avatars.githubusercontent.com/Jiangoduck" alt="avatar" class="avatar-img" decoding="async">
       </div>
       <div class="profile-info">
         <div class="profile-name">Jiang00067</div>
@@ -53,7 +53,7 @@
 </template>
 
 <script setup>
-const siteUrl = 'https://jiangoduck.github.io'
+const siteUrl = 'https://jiang00067.top'
 
 const { data: posts } = await useAsyncData('home-posts', () =>
   queryContent('/posts')
@@ -74,7 +74,7 @@ useHead({
     { name: 'description', content: 'Jiang00067 的个人博客' },
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: '00067的博客' },
-    { property: 'og:url', content: 'https://jiangoduck.github.io/' },
+    { property: 'og:url', content: 'https://jiang00067.top/' },
     { property: 'og:description', content: 'Jiang00067 的个人博客' }
   ]
 })

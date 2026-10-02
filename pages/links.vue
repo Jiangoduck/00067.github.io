@@ -24,7 +24,7 @@
         class="link-card"
       >
         <div class="link-avatar">
-          <img v-if="link.avatar" :src="link.avatar" :alt="link.name" class="avatar-img">
+          <img v-if="link.avatar" :src="link.avatar" :alt="link.name" class="avatar-img" loading="lazy" decoding="async">
           <span v-else class="avatar-fallback">{{ link.name.charAt(0) }}</span>
         </div>
         <div class="link-info">

@@ -116,7 +116,9 @@ body,
   height: 100%;
 }
 body {
-  background: #eee;
+  background:
+    linear-gradient(rgba(240, 245, 255, 0.28), rgba(228, 238, 253, 0.2)),
+    url("images/background.jpg") center / cover no-repeat fixed #dfe7f5;
   font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -166,7 +168,7 @@ body {
   -ms-transition: 0.2s ease-out;
   transition: 0.2s ease-out;
   z-index: 1;
-  background: #eee;
+  background: transparent;
 }
 #wrap > .outer {
   flex: 1 0 auto;
@@ -338,8 +340,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: url("images/banner.jpg") center #000;
-  background-size: cover;
+  background: url("images/background.jpg") center / cover no-repeat fixed #1b2a4a;
   z-index: -1;
 }
 #header-title {
@@ -1274,4 +1275,165 @@ pre .javascript .function {
 .tagcloud a {
   margin-right: 5px;
   display: inline-block;
+}
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: rgba(74, 127, 208, 0.28);
+}
+#header {
+  border-bottom: none;
+}
+#banner {
+  box-shadow: inset 0 0 140px rgba(8, 22, 55, 0.4);
+}
+.article-inner,
+.archive-article-inner,
+.profile-card,
+.link-card,
+.links-contact,
+.comment-wrap {
+  background: rgba(255, 255, 255, 0.92) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 8px 30px rgba(60, 90, 150, 0.16) !important;
+  border-radius: 14px !important;
+}
+.profile-card,
+.link-card,
+.links-contact {
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+.widget {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 30px rgba(60, 90, 150, 0.14);
+  border-radius: 14px;
+  color: #566;
+  text-shadow: none;
+}
+.widget-title {
+  color: #3f6fb8;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.7);
+}
+.links-title {
+  color: #2c4674;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.75);
+}
+.links-subtitle {
+  color: #4a5f86 !important;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+a.article-title:hover,
+.archive-article-title:hover {
+  color: #3f72c9;
+}
+.article-entry a,
+.widget a,
+#footer a {
+  color: #3f72c9;
+}
+.article-date,
+.archive-year {
+  color: #33517f;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.75);
+}
+.article-meta,
+.archive-year-wrap {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+.profile-avatar,
+.link-avatar {
+  background: #cfe0f5 !important;
+}
+.profile-link {
+  color: #3f72c9 !important;
+}
+.links-contact-text {
+  color: #465b82 !important;
+}
+.links-contact-text a {
+  color: #3f72c9 !important;
+}
+.link-card:hover {
+  border-color: #6aa6e0 !important;
+}
+.article-share-link {
+  color: #6b7a99;
+}
+#footer {
+  background: rgba(24, 33, 56, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: none;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.25);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 127, 208, 0.5);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 127, 208, 0.75);
+}
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+  #banner {
+    background-attachment: scroll;
+  }
+  .outer {
+    padding: 0 14px;
+  }
+  #main,
+  #sidebar {
+    float: none;
+    width: 98.33333333333333%;
+    margin: 0 0.833333333333333%;
+  }
+  #header {
+    height: 220px;
+  }
+  #logo {
+    font-size: 30px;
+    letter-spacing: 1px;
+  }
+  #subtitle {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .article,
+  .archives-wrap,
+  .widget-wrap {
+    margin: 28px 0;
+  }
+  .article-title {
+    font-size: 1.5em;
+  }
+  .archives {
+    -webkit-column-count: 1;
+    -moz-column-count: 1;
+    column-count: 1;
+  }
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.4em;
+  }
+  .profile-links {
+    justify-content: center;
+  }
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
 }

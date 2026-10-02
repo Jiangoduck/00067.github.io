@@ -52,7 +52,7 @@ useHead({
     { name: 'description', content: '归档 - 00067的博客' },
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: '归档 | 00067的博客' },
-    { property: 'og:url', content: 'https://jiangoduck.github.io/archives/' },
+    { property: 'og:url', content: 'https://jiang00067.top/archives/' },
     { property: 'og:description', content: '归档 - 00067的博客' }
   ]
 })

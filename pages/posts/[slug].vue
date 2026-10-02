@@ -32,7 +32,7 @@
 
 <script setup>
 const route = useRoute()
-const siteUrl = 'https://jiangoduck.github.io'
+const siteUrl = 'https://jiang00067.top'
 
 const { data: post } = await useAsyncData(`post-${route.params.slug}`, () =>
   queryContent(`/posts/${route.params.slug}`).findOne()

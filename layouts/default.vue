@@ -159,12 +159,13 @@ useHead({
     { property: 'og:site_name', content: '00067的博客' },
     { property: 'og:locale', content: 'zh_CN' },
     { property: 'article:author', content: 'Jiang00067' },
-    { name: 'twitter:card', content: 'summary' }
+    { name: 'twitter:card', content: 'summary' },
+    { name: 'theme-color', content: '#4a7fd0' }
   ],
   link: [
     { rel: 'icon', href: '/favicon.png', type: 'image/png' },
+    { rel: 'preload', as: 'image', href: '/css/images/background.jpg', fetchpriority: 'high' },
     { rel: 'stylesheet', href: '/css/style.css' },
-    { rel: 'stylesheet', href: '/fancybox/jquery.fancybox.min.css' },
     { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css' }
   ],
   script: [
